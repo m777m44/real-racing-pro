@@ -2,7 +2,7 @@ import { Capacitor } from '@capacitor/core';
 import { Haptics, ImpactStyle } from '@capacitor/haptics';
 import { ScreenOrientation } from '@capacitor/screen-orientation';
 import { SplashScreen } from '@capacitor/splash-screen';
-import { StatusBar } from '@capacitor/status-bar';
+import { StatusBar, Style } from '@capacitor/status-bar';
 
 /** Bridges web code to Capacitor plugins, no-op on the web build. */
 export class CapacitorBridge {
@@ -17,14 +17,14 @@ export class CapacitorBridge {
     }
 
     try {
-      await StatusBar.setOverlaysWebView({ overlays: false });
-      await StatusBar.setStyle({ style: 'DARK' });
+      await StatusBar.setOverlaysWebView({ overlay: false });
+      await StatusBar.setStyle({ style: Style.Dark });
     } catch {
       // Status bar styling is cosmetic; the race must still start.
     }
 
     try {
-      await ScreenOrientation.lock({ orientation: 'LANDSCAPE' });
+      await ScreenOrientation.lock({ orientation: 'landscape' });
     } catch {
       // Orientation locking is unsupported on some devices.
     }
