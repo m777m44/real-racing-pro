@@ -1,6 +1,5 @@
 import { Capacitor } from '@capacitor/core';
 import { Haptics, ImpactStyle } from '@capacitor/haptics';
-import { KeepAwake } from '@capacitor/keep-awake';
 import { ScreenOrientation } from '@capacitor/screen-orientation';
 import { SplashScreen } from '@capacitor/splash-screen';
 import { StatusBar } from '@capacitor/status-bar';
@@ -28,12 +27,6 @@ export class CapacitorBridge {
       await ScreenOrientation.lock({ orientation: 'LANDSCAPE' });
     } catch {
       // Orientation locking is unsupported on some devices.
-    }
-
-    try {
-      await KeepAwake.enable();
-    } catch {
-      // Falling back to the OS power manager is acceptable.
     }
   }
 
