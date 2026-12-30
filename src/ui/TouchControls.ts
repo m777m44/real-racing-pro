@@ -1,8 +1,3 @@
-/**
- * TouchControls — واجهة اللمس المرئية (UI) مدمجة فوق مشهد Three.js.
- * تشمل joystick، دواسات، أزرار فرامل يد وإعادة ونايترو.
- * تدعم التخصيص السريع لاتجاه اليد (يسار/يمين).
- */
 import { CapacitorBridge } from '../mobile/CapacitorBridge';
 import { TouchSystem } from '../systems/TouchSystem';
 
@@ -61,8 +56,8 @@ export class TouchControls {
     el.style.zIndex = '100';
     el.style.touchAction = 'none';
     el.style.userSelect = 'none';
-    el.style.webkitUserSelect = 'none';
-    el.style.webkitTapHighlightColor = 'transparent';
+    (el.style as unknown as { webkitUserSelect: string }).webkitUserSelect = 'none';
+    (el.style as unknown as { webkitTapHighlightColor: string }).webkitTapHighlightColor = 'transparent';
     return el;
   }
 
