@@ -123,7 +123,7 @@ export class TouchControls {
     const el = document.createElement('button');
     el.id = `touch-${id}`;
     el.type = 'button';
-    el.ariaLabel = ariaLabel;
+    el.setAttribute('aria-label', ariaLabel);
     el.style.position = 'absolute';
     el.style.width = '72px';
     el.style.height = '72px';
