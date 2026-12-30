@@ -13,6 +13,7 @@ export class SceneManager {
   public readonly scene: THREE.Scene;
   public readonly camera: THREE.PerspectiveCamera;
 
+  private readonly eventBus: EventBus;
   private readonly car: THREE.Group;
   private readonly wheels: THREE.Group[] = [];
   private readonly inputState: InputState = { steer: 0, throttle: 0, brake: 0, handbrake: false };
@@ -20,6 +21,8 @@ export class SceneManager {
   private readonly resizeHandler = (): void => this.onResize();
 
   constructor(eventBus: EventBus) {
+    this.eventBus = eventBus;
+
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(0x0a0a0f);
     this.scene.fog = new THREE.Fog(0x0a0a0f, 80, 260);
@@ -65,8 +68,7 @@ export class SceneManager {
     this.car.position.z += this.carSpeed * dt;
     if (this.car.position.z > 190) this.car.position.z -= 380;
 
-    const steerAmount =
-      this.inputState.steer * Math.min(1, Math.abs(this.carSpeed) / 12) * 0.5;
+    const steerAmount = this.inputState.steer * Math.min(1, Math.abs(this.carSpeed) / 12) * 0.5;
     this.car.rotation.y += steerAmount * dt * 3;
 
     const wheelSpin = this.carSpeed * dt * 6;
