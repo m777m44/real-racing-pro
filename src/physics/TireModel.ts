@@ -4,12 +4,12 @@
 export class TireModel {
   private readonly peakFriction = 1.0;
 
-  slipRatio(wheelSpeed: number, vehicleSpeed: number, radius: number): number {
+  slipRatio(wheelSpeed: number, vehicleSpeed: number, _radius: number): number {
     const denom = Math.max(Math.abs(vehicleSpeed), 0.1);
     return (wheelSpeed - vehicleSpeed) / denom;
   }
 
-  slipAngle(wheelSpeed: number, vehicleSpeed: number, radius: number): number {
+  slipAngle(wheelSpeed: number, vehicleSpeed: number, _radius: number): number {
     return Math.atan2(wheelSpeed, Math.max(Math.abs(vehicleSpeed), 0.1));
   }
 
