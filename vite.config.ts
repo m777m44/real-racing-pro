@@ -10,7 +10,7 @@ export default defineConfig({
       output: {
         manualChunks: {
           three: ['three'],
-          rapier: ['rapier3d-compat'],
+          rapier: ['@dimforge/rapier3d-compat'],
           howler: ['howler'],
         },
       },
