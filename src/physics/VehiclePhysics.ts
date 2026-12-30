@@ -1,7 +1,3 @@
-/**
- * VehiclePhysics — kinematic vehicle model with wheel slip, suspension,
- * drivetrain, damage and weight transfer. Deterministic and testable.
- */
 import { clamp, degToRad } from '../utils/Math';
 import { TireModel } from './TireModel';
 import { Suspension } from './Suspension';
@@ -23,7 +19,6 @@ export interface VehicleSpec {
   initialSpeed?: number;
 }
 
-/** Full state of the vehicle, exposed to the renderer and the HUD. */
 export interface VehicleState {
   position: { x: number; y: number; z: number };
   heading: number;
@@ -39,7 +34,6 @@ export interface VehicleState {
   flipped: boolean;
 }
 
-/** Kinematic vehicle with simplified tire forces and suspension. */
 export class VehiclePhysics {
   private readonly spec: VehicleSpec;
   private readonly tires: TireModel[];
@@ -73,7 +67,6 @@ export class VehiclePhysics {
     this.speed = spec.initialSpeed ?? 0;
   }
 
-  /** Applies normalized controls and advances the simulation by dt. */
   update(dt: number, input: {
     steer: number;
     throttle: number;
@@ -94,7 +87,7 @@ export class VehiclePhysics {
     const lateral = this.computeLateralForces(wheelSpeeds, right);
 
     const mass = this.spec.mass * this.damage.multiplier;
-    const acceleration = (longitudinal + lateral) / mass;
+    const acceleration = (longitudinal.x + lateral.x) / mass;
     this.speed += acceleration * dtSafe;
     this.speed = clamp(this.speed, -this.spec.mass * 40, this.spec.mass * 60);
 
@@ -104,10 +97,6 @@ export class VehiclePhysics {
     this.updateDrivetrain(dtSafe);
     this.updateSuspension(dtSafe);
     this.updateDamage();
-
-    if (Math.abs(this.speed) < 0.05 && Math.abs(this.steering) < 0.01) {
-      this.heading = this.heading;
-    }
 
     return this.snapshot();
   }
@@ -207,7 +196,6 @@ export class VehiclePhysics {
     };
   }
 
-  /** Teleports the vehicle to a new heading and zeroes its speed. */
   reset(heading = 0): void {
     this.heading = heading;
     this.speed = 0;
@@ -217,26 +205,21 @@ export class VehiclePhysics {
     this.damage.reset();
   }
 
-  /** Exposes the damage model for the HUD. */
   get damageModel(): DamageModel {
     return this.damage;
   }
 
-  /** Exposes the drivetrain for gear display. */
   get drivetrainModel(): Drivetrain {
     return this.drivetrain;
   }
 
-  /** Exposes the tire models for debugging. */
   get tireModels(): TireModel[] {
     return this.tires;
   }
 
-  /** Exposes the suspension models for debugging. */
   get suspensionModels(): Suspension[] {
     return this.suspensions;
   }
 }
 
-// Re-exported for convenience in tests and tooling.
 export { degToRad };
