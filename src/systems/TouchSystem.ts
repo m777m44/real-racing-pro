@@ -34,6 +34,7 @@ export class TouchSystem {
   constructor(eventBus: EventBus, config: TouchConfig) {
     this.eventBus = eventBus;
     this.config = config;
+    if (typeof window === 'undefined') return;
     this.bindEvents();
     this.startLoop();
   }
@@ -91,7 +92,6 @@ export class TouchSystem {
     const isLeftSide = this.config.leftHanded ? x > width / 2 : x < width / 2;
 
     if (isLeftSide) return 'joystick';
-
     if (y < height * 0.6) return 'gas';
     if (y < height * 0.85) return 'brake';
     return 'buttons';
@@ -160,10 +160,12 @@ export class TouchSystem {
 
   /** يزيل المستمعين ويوقف حلقة التحديث. */
   destroy(): void {
-    window.removeEventListener('touchstart', this.handleTouchStart);
-    window.removeEventListener('touchmove', this.handleTouchMove);
-    window.removeEventListener('touchend', this.handleTouchEnd);
-    window.removeEventListener('touchcancel', this.handleTouchEnd);
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('touchstart', this.handleTouchStart);
+      window.removeEventListener('touchmove', this.handleTouchMove);
+      window.removeEventListener('touchend', this.handleTouchEnd);
+      window.removeEventListener('touchcancel', this.handleTouchEnd);
+    }
     if (this.animationFrame !== null) {
       cancelAnimationFrame(this.animationFrame);
       this.animationFrame = null;
