@@ -10,12 +10,10 @@ export class Drivetrain {
   private rpm = 0;
   private readonly maxRpm: number;
   private readonly peakTorque: number;
-  private readonly peakRpm: number;
 
-  constructor(peakTorque: number, maxRpm: number, peakRpm = 3200) {
+  constructor(peakTorque: number, maxRpm: number) {
     this.peakTorque = peakTorque;
     this.maxRpm = maxRpm;
-    this.peakRpm = peakRpm;
   }
 
   get gear(): number {
@@ -75,6 +73,10 @@ export class Drivetrain {
   setGear(gear: number): void {
     if (gear >= 1 && gear <= Drivetrain.GEAR_RATIOS.length) this.currentGear = gear;
   }
+}
+
+function clamp(value: number, min: number, max: number): number {
+  return Math.min(max, Math.max(min, value));
 }
 
 function clamp01(value: number): number {
