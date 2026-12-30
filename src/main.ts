@@ -4,6 +4,8 @@ import { GameLoop } from './core/GameLoop';
 import { Renderer } from './render/Renderer';
 import { SceneManager } from './render/SceneManager';
 import { InputSystem } from './systems/InputSystem';
+import { TouchSystem } from './systems/TouchSystem';
+import { TouchControls } from './ui/TouchControls';
 import { CapacitorBridge } from './mobile/CapacitorBridge';
 
 async function bootstrap(): Promise<void> {
@@ -12,6 +14,18 @@ async function bootstrap(): Promise<void> {
   const renderer = new Renderer('root');
   const scene = new SceneManager(eventBus);
   const input = new InputSystem(eventBus);
+  const touchSystem = new TouchSystem(eventBus, {
+    sensitivity: 1.0,
+    deadZone: 12,
+    leftHanded: false,
+    hapticsEnabled: true,
+  });
+  const touchControls = new TouchControls(touchSystem, {
+    sensitivity: 1.0,
+    deadZone: 12,
+    leftHanded: false,
+    hapticsEnabled: true,
+  });
   const gameLoop = new GameLoop(renderer, scene, input, config);
 
   await CapacitorBridge.init();
@@ -23,6 +37,8 @@ async function bootstrap(): Promise<void> {
   });
 
   const handleBeforeUnload = (): void => {
+    touchControls.destroy();
+    touchSystem.destroy();
     gameLoop.dispose();
     renderer.dispose();
     scene.dispose();
