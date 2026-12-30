@@ -2,16 +2,12 @@
  * Suspension — simple spring-damper per wheel.
  */
 export class Suspension {
-  private readonly _radius: number;
-  private readonly restLength: number;
   private readonly stiffness: number;
   private readonly damping: number;
   private travel = 0;
   private velocity = 0;
 
-  constructor(radius: number, restLength: number, stiffness: number, damping: number) {
-    this._radius = radius;
-    this.restLength = restLength;
+  constructor(_radius: number, _restLength: number, stiffness: number, damping: number) {
     this.stiffness = stiffness;
     this.damping = damping;
   }
